@@ -22,6 +22,16 @@
     ['吉林大学','Jilin University',-1,-.62],['华中科技大学','HUST',1,.15],
     ['段家骏','Jiajun Duan',-.95,.35]
   ];
+  const hi=['100010010','100010000','100010110','111110010','100010010','100010010','100010111'];
+  const welcome=[
+    '10001 00000 110 00000 00000 00000 00000',
+    '10001 00000 010 00000 00000 00000 00000',
+    '10001 01110 010 01111 01110 11010 01110',
+    '10101 10001 010 10000 10001 10101 10001',
+    '10101 11111 010 10000 10001 10101 11111',
+    '10101 10000 010 10000 10001 10101 10000',
+    '01010 01111 001 01111 01110 10101 01111'
+  ];
   // Perspective division keeps the stars and typography on the same camera path.
   function fly(p){
     const t=clamp((p-.24)/.65);
@@ -75,10 +85,10 @@
     ctx.globalAlpha=1-ease(.274,.32,p);
     ctx.fillStyle='#040509';ctx.fillRect(0,0,width,height);
     ctx.translate(width/2,height/2);
-    const step=span*(.026+.105*ease(.21,.32,p));
-    const glyph=['100010010','100010000','100010110','111110010','100010010','100010010','100010111'];
-    for(let j=-10;j<=10;j++)for(let i=-19;i<=19;i++){
-      const lit=glyph[j+3]?.[i+4]==='1';
+    const step=Math.min(width/45,height/27)*(.65+.35*ease(.20,.30,p));
+    const cols=Math.ceil(width/(2*step)),rows=Math.ceil(height/(2*step));
+    for(let j=-rows;j<=rows;j++)for(let i=-cols;i<=cols;i++){
+      const lit=hi[j+8]?.[i+4]==='1'||welcome[j-2]?.[i+19]==='1';
       ctx.fillStyle=lit?'#ff8041':'#241819';
       ctx.shadowColor='#ff5921';ctx.shadowBlur=lit?step*.53:0;
       ctx.beginPath();ctx.arc(i*step,j*step,step*.34,0,Math.PI*2);ctx.fill();
