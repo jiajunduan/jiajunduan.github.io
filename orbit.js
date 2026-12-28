@@ -105,6 +105,8 @@
     try{localStorage.setItem('academic-theme',light?'light':'dark')}catch{}
   };
   function update(){
+    root.classList.toggle('paused',!running);
+    window.dispatchEvent(new Event('motionchange'));
     motionButton.textContent=running?'Ⅱ':'▶';
     motionButton.ariaLabel=running?'Pause animation':'Play animation';
     document.querySelector('.scroll i').style.visibility=running?'visible':'hidden';schedule();
@@ -127,7 +129,7 @@
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule()}).observe(canvas);
   addEventListener('scroll',()=>{
     if(!running||reduce.matches)return;
-    scroll=Math.min(1,Math.max(0,scrollY/innerHeight));schedule();
+    scroll=Math.min(1,Math.max(0,scrollY/innerHeight));if(visible)schedule();
   },{passive:true});
   update();
 })();
