@@ -8,28 +8,35 @@
 <meta name="author" content="Jiajun Duan">
 <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 24x24 32x32 48x48 64x64 128x128">
 <link rel="icon" href="/starball.svg?v=1" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="page.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="page.js?v=3"></script>
+<script defer src="orbit.js"></script>
 </head>
-<body>
+<body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 28 13 6h7a11 11 0 0 1 0 22h-6L30 6" fill="none" stroke="currentColor" stroke-width="4"/></svg>J. Duan</a>
-<nav><a href="#education" data-cn="教育">Education</a></nav>
+<nav><a href="#education" data-cn="教育经历">Education</a></nav>
+<button id="theme" aria-label="切换明暗主题"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/></svg></button>
 <button id="language" lang="zh-CN">中文</button>
 </div></header>
-<main id="top" class="wrap">
+<main class="wrap">
 <section class="hero">
-<div>
+<div class="bio">
 <div class="kicker" data-cn="华中科技大学 · 软件学院">HUST &nbsp; / &nbsp; SCHOOL OF SOFTWARE ENGINEERING</div>
-<h1>Jiajun Duan <span lang="zh-CN">段家骏</span></h1>
-<p class="lead" data-cn="我在华中科技大学软件学院攻读软件工程硕士学位，师从沈刚老师。">I’m a master’s student in Software Engineering at <strong>Huazhong University of Science and Technology</strong>, advised by <strong>Gang Shen</strong> (沈刚).</p>
+<h1>Jiajun <br>Duan<i></i> <span lang="zh-CN">段家骏</span></h1>
+<p class="lead" data-cn="我在华中科技大学软件学院攻读软件工程硕士学位，师从沈刚老师。">I’m a master’s student in Software Engineering at <strong>Huazhong University of Science and Technology</strong>, advised by <span class="advisor"><strong>Gang Shen</strong> (沈刚).</span></p>
 <div class="contact"><a href="mailto:cr717djj@hust.edu.cn">cr717djj@hust.edu.cn</a><button id="copy" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button><a class="git" href="https://github.com/CR7god">GitHub</a></div>
 <small id="status" role="status"></small>
 </div>
+<div class="art">
+<canvas id="orb" width="900" height="900" tabindex="0" aria-label="Rotating star football. Drag or use arrow keys to rotate."></canvas>
+<div class="controls"><span data-cn="拖动旋转">Drag to rotate</span><button id="motion" aria-label="Pause animation">Ⅱ</button></div>
+</div>
+<a href="#education" class="scroll"><i></i><span data-cn="向下探索">Scroll</span></a>
 </section>
 <section id="education" class="row"><h2 data-cn="教育经历">Education</h2>
-<div><article><h3 data-cn="华中科技大学">Huazhong University of Science and Technology</h3><p data-cn="软件学院 · 软件工程硕士在读 · 武汉">Master’s student in Software Engineering · Wuhan, China</p></article>
-<article><h3 data-cn="吉林大学">Jilin University</h3><p data-cn="软件学院 · 软件工程学士 · 长春">Bachelor’s degree in Software Engineering · Changchun, China</p><p data-cn="连续三年获校三等奖学金。">Awarded the university’s third-class scholarship for three consecutive years.</p></article></div>
+<div><article><b>HUST</b><h3 data-cn="华中科技大学">Huazhong University of Science and Technology</h3><p data-cn="软件学院 · 软件工程硕士在读 · 武汉">Master’s student in Software Engineering · Wuhan, China</p></article>
+<article><b>JLU</b><h3 data-cn="吉林大学">Jilin University</h3><p data-cn="软件学院 · 软件工程学士 · 长春">Bachelor’s degree in Software Engineering · Changchun, China</p><p data-cn="连续三年获校三等奖学金。">Awarded the university’s third-class scholarship for three consecutive years.</p></article></div>
 </section>
 </main>
 <footer class="wrap"><span>Jiajun Duan · 段家骏</span><a href="mailto:cr717djj@hust.edu.cn">cr717djj@hust.edu.cn</a></footer>
